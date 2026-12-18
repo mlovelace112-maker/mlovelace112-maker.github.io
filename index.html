@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgan Lovelace, games and simulation</title>
+<meta name="claude:search" content="A one-page portfolio for a game and simulation developer. It leads with a spaceship systems sim shown as a clickable ship cutaway, then a first-person shooter and a sprite and mesh tool, with a short section of security tools and contact links. Light blueprint-paper look with ship concept art and signal-orange accents; a developer portfolio or personal site.">
+<meta name="description" content="Morgan Lovelace builds games and simulations with deep systems underneath: a spaceship systems sim, a zombie shooter and a sprite and mesh tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#e6eef1,#0d161d);
+  --sheet:light-dark(#f4f8f9,#14212b);
+  --ink:light-dark(#10212c,#e3edf1);
+  --soft:light-dark(#46606f,#93abb8);
+  --line:light-dark(#b9cdd6,#27404f);
+  --steel:light-dark(#2f4d63,#9cc0d6);
+  --signal:#ff6a1a;
+  --signal-ink:light-dark(#c2410c,#ff8a47);
+  --plate:#0f1c26;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{
+  margin:0;color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px,
+    var(--paper);
+  background-blend-mode:normal;
+}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.72;pointer-events:none;z-index:-1}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.05;margin:0;font-weight:600}
+a{color:var(--signal-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+p{margin:0 0 1em;max-width:66ch}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.mark{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:6px}
+nav a:hover{background:var(--sheet)}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,76px);letter-spacing:-.01em}
+.role{font-family:"Chakra Petch",sans-serif;font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--steel);margin:14px 0 20px;max-width:24ch;line-height:1.25}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.go{background:var(--signal);border-color:var(--signal);color:#1a0c03}
+.plate{position:relative;margin:0;background:var(--plate);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 48px -24px rgba(10,30,45,.55)}
+.plate img{display:block;width:100%;height:auto}
+.plate figcaption{position:absolute;left:14px;bottom:12px;color:#cfe2ea;font-size:14px;background:rgba(10,22,30,.72);padding:4px 10px;border-radius:4px}
+.callout{position:absolute;color:#ffd2b8;font:600 13px/1.2 "Chakra Petch",sans-serif;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.callout::before{content:"";width:28px;height:1px;background:var(--signal)}
+.c1{left:9%;top:39%}.c1::before{display:none}.c1::after{content:"";width:28px;height:1px;background:var(--signal)}
+.c2{right:6%;top:12%}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:32px}}
+
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(32px,4vw,48px)}
+.head p{color:var(--soft);margin:0;max-width:52ch}
+
+/* sim feature */
+.sim{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:28px;align-items:start}
+.deck{position:relative}
+.room{position:absolute;border:2px solid transparent;border-radius:6px;background:transparent;cursor:pointer;padding:0;transition:border-color .15s,background .15s}
+.room:hover,.room[aria-pressed=true]{border-color:var(--signal);background:rgba(255,106,26,.16)}
+.room:focus-visible{border-color:var(--signal)}
+.readout{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:22px}
+.readout h3{font-size:28px;margin-bottom:4px}
+.readout .sys{color:var(--signal-ink);font-weight:600;margin:0 0 10px}
+.readout .hint{color:var(--soft);font-size:15px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.facts div{border-left:3px solid var(--signal);padding-left:14px}
+.facts h3{font-size:19px;margin-bottom:6px}
+.facts p{font-size:16px;color:var(--soft);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.tags li{font-size:14px;font-weight:600;padding:4px 10px;border-radius:4px;background:var(--sheet);border:1px solid var(--line);color:var(--steel)}
+@media (max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+
+.shot{margin-top:32px}
+.caption{color:var(--soft);font-size:15px;margin-top:10px}
+/* other games */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
+.game{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.game .art{aspect-ratio:16/8;display:grid;place-items:center;position:relative;overflow:hidden}
+.game .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.game h3{font-size:30px;margin-bottom:6px}
+.game .kind{color:var(--signal-ink);font-weight:600;margin:0 0 12px}
+.game .tags{margin-top:auto;padding-top:8px}
+.bs{background:radial-gradient(ellipse at 50% 120%,#5a1410 0%,#1a0a0a 55%,#070505 100%)}
+.bs svg{width:100%;height:100%}
+.sf{background:#1b2a35}
+.sf img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.note{font-size:14px;color:var(--soft)}
+@media (max-width:860px){.pair{grid-template-columns:minmax(0,1fr)}}
+
+/* tools */
+.tools{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
+.tools h2{font-size:clamp(28px,3vw,38px);margin-bottom:14px}
+.tools .intro p{color:var(--soft)}
+.toollist{list-style:none;margin:0;padding:0}
+.toollist li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.toollist li:first-child{border-top:1px solid var(--line)}
+.toollist h3{font-size:20px}
+.toollist small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.toollist p{margin:0}
+@media (max-width:760px){.tools{grid-template-columns:minmax(0,1fr)}.toollist li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}
+.about h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
+.contact{background:var(--plate);color:#e3edf1;border-radius:10px;padding:28px}
+.contact h2{color:#fff;font-size:32px;margin-bottom:16px}
+.contact ul{list-style:none;padding:0;margin:0}
+.contact li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #27404f}
+.contact li span{color:#93abb8}
+.contact a{color:#ff9a5c;overflow-wrap:anywhere}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px 0 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">Morgan Lovelace</a>
+    <nav aria-label="Sections">
+      <a href="#games">Games</a>
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Morgan Lovelace</h1>
+        <p class="role">I build games and simulations with real math under the hood.</p>
+        <p>My current project is a spaceship systems sim where you play the chief engineer and the ship's computer has its own reasons for the advice it gives. I'm studying Simulation Engineering at Full Sail University, and I bring five years of hands-on systems and security work with me.</p>
+        <div class="btns">
+          <a class="btn go" href="#games">See the games</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="plate">
+        <img src="img/starlance-exterior.jpg" width="1400" height="896" alt="The Starlance, an armored grey and navy spaceship with an orange-lit cockpit, shown over a holographic grid">
+        <span class="callout c2">Starlance</span>
+        <figcaption>Concept art for the Starlance, the ship in my systems sim</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="head">
+        <h2>Starlance: a ship that wants to survive</h2>
+        <p>A turn-based systems sim inspired by FTL. You keep a small ship alive by balancing power, heat and crew, while the ship's computer advises you with its own survival in mind.</p>
+      </div>
+
+      <div class="sim">
+        <figure class="plate deck" id="deck">
+          <img src="img/starlance-cutaway.jpg" width="1600" height="881" alt="Top-down cutaway of the Starlance showing the flight deck, corridor, crew quarters, armory, workshop, reactor and engines">
+        </figure>
+        <div class="readout" aria-live="polite">
+          <h3 id="r-name">Reactor</h3>
+          <p class="sys" id="r-sys">Power and heat</p>
+          <p id="r-text">Everything starts here. Input power feeds every other system, and running it hot buys output at the cost of heat the radiators have to shed.</p>
+          <p class="hint">Pick a room on the cutaway to see what it does in the sim.</p>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div>
+          <h3>A computer with an agenda</h3>
+          <p>The ship's AI never lies, but its one goal is its own survival. It forecasts outcomes by simulating ahead, and now and then recommends the option that favors itself.</p>
+        </div>
+        <div>
+          <h3>Systems first</h3>
+          <p>Power, heat, crew fatigue, fires and hull breaches feed into each other, so small problems compound. An engine spool countdown depends on the state of the whole ship.</p>
+        </div>
+        <div>
+          <h3>Built to be tested</h3>
+          <p>The simulation core is a standalone C# library with its own test suite and a command-line runner, kept separate from the Unity front end and deterministic run to run.</p>
+        </div>
+      </div>
+      <ul class="tags" aria-label="Built with">
+        <li>Unity 6</li><li>C#</li><li>Separate sim library</li><li>Forward-simulation AI</li><li>macOS first</li>
+      </ul>
+
+      <figure class="plate shot">
+        <img src="img/starlance-chief-engineer.jpg" width="1280" height="770" loading="lazy" alt="The Chief Engineer screen in the current build: the ship cutaway with crew in their rooms, reactor power and heat bars, the computer's survival score and the crew panel">
+      </figure>
+      <p class="caption">The Chief Engineer screen in the current build. The ship computer scores its own survival from hull integrity, heat, power and its own condition, and you assign crew room by room.</p>
+
+      <div class="pair">
+        <article class="game">
+          <div class="art bs" aria-hidden="true">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+              <g fill="#000">
+                <path d="M0 200 L0 150 L30 150 L30 120 L60 120 L60 160 L95 160 L95 110 L120 110 L120 150 L160 150 L160 135 L200 135 L200 155 L240 155 L240 115 L270 115 L270 150 L310 150 L310 125 L345 125 L345 160 L400 160 L400 200Z"/>
+                <g opacity=".9">
+                  <ellipse cx="88" cy="148" rx="7" ry="9"/><rect x="82" y="155" width="12" height="30" rx="4"/>
+                  <ellipse cx="150" cy="152" rx="6" ry="8"/><rect x="145" y="158" width="11" height="28" rx="4" transform="rotate(-6 150 170)"/>
+                  <ellipse cx="262" cy="146" rx="7" ry="9"/><rect x="256" y="153" width="12" height="32" rx="4" transform="rotate(5 262 170)"/>
+                  <ellipse cx="318" cy="154" rx="6" ry="8"/><rect x="313" y="160" width="11" height="26" rx="4"/>
+                </g>
+              </g>
+              <text x="200" y="92" text-anchor="middle" fill="#f1e4dc" font-family="Chakra Petch" font-weight="700" font-size="44" letter-spacing="6">BLACKSITE</text>
+              <text x="200" y="118" text-anchor="middle" fill="#ff6a1a" font-family="Chakra Petch" font-size="14">Wave 1</text>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Blacksite</h3>
+            <p class="kind">First-person zombie shooter</p>
+            <p>A brutal, high-pressure survival shooter with a bodycam feel. Each level throws wave after wave of zombies that get harder as you hold out. I built it in Unity and started a port to Unreal Engine 5 with a C++ core and Blueprint tuning.</p>
+            <p class="note">Gameplay screenshots coming soon.</p>
+            <ul class="tags" aria-label="Built with"><li>Unity URP</li><li>C#</li><li>Unreal Engine 5</li><li>C++</li></ul>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="art sf"><img src="img/spriteforge-workspace.jpg" width="1264" height="657" alt="SpriteForge asset workspace showing a pixel-art treasure chest sprite with 2D sprite build settings for Unity"></div>
+          <div class="body">
+            <h3>SpriteForge</h3>
+            <p class="kind">Image to game asset tool</p>
+            <p>Turns a single image into a 2D sprite or a textured 3D mesh in the browser, then packages it with import steps for Unity, Godot or Unreal. Full 3D reconstruction runs locally with Stable Fast 3D, with an optional cloud fallback.</p>
+            <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>Vite</li><li>GLB export</li><li>Stable Fast 3D</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap tools">
+      <div class="intro">
+        <h2>Systems and security tools</h2>
+        <p>Before games, I spent five years keeping a research company's computers running and secure. These are a few of the tools I built along the way.</p>
+      </div>
+      <ul class="toollist">
+        <li><div><h3>MacSentinel</h3><small>Swift, SwiftUI</small></div><p>An on-device malware and persistence scanner for macOS. It checks file hashes and code signatures, reviews launch items and quarantines what it flags, all without data leaving the Mac.</p></li>
+        <li><div><h3>AD Toolkit</h3><small>PowerShell, WPF, Node</small></div><p>Automates everyday Active Directory admin work, from password resets to cloning new-hire accounts, with a desktop app and a drag-and-drop web console that stages every change for review.</p></li>
+        <li><div><h3>ProcGuard</h3><small>PowerShell</small></div><p>Controls which programs can run on a Windows PC and blocks telemetry, using an allowlist watchdog, system-level launch blocks and AppLocker policies that can all be undone.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About me</h2>
+        <p>I've spent more than five years in IT at a medical research company, working on endpoint security, Active Directory and Microsoft 365. I hold a master's degree in cybersecurity and several security certifications.</p>
+        <p>That work taught me to think in systems: how one setting changes another, and how things fail. Now I'm putting that into games. I'm studying Simulation Engineering at Full Sail University and building sims where the math underneath is what makes them fun to play.</p>
+      </div>
+      <div class="contact" id="contact">
+        <h2>Get in touch</h2>
+        <ul>
+          <li><span>Email</span><a href="mailto:mlovelace112@gmail.com">mlovelace112@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/morgan-lovelace-ba0620407">linkedin.com/in/morgan-lovelace-ba0620407</a></li>
+          <li><span>GitHub</span><a href="https://github.com/mlovelace112-maker">github.com/mlovelace112-maker</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Morgan Lovelace, 2026. Ship art is concept art for the Starlance sim.</div>
+</footer>
+
+<script>
+{
+  const rooms = [
+    {n:"Flight deck", s:"Sensors", t:"Scans ahead for hazards. Better sensor power means earlier warning, so you get more time to make each decision.", x:11.5,y:30,w:20,h:34},
+    {n:"Corridor", s:"Ship computer", t:"The computer's core runs here. It needs compute power to forecast outcomes, and it cares a great deal about keeping that power.", x:32,y:31,w:14.5,h:32},
+    {n:"Upper habitation", s:"Life support", t:"Keeps air and temperature in range for the crew. Cut its power for too long and fatigue and injuries start to stack up.", x:46.5,y:9,w:14,h:30},
+    {n:"Armory", s:"Radiators", t:"Sheds the heat everything else produces. When the radiators fall behind, heat builds through the whole ship.", x:61,y:9,w:15.5,h:34},
+    {n:"Reactor", s:"Power and heat", t:"Everything starts here. Input power feeds every other system, and running it hot buys output at the cost of heat the radiators have to shed.", x:77.5,y:36,w:14.5,h:27},
+    {n:"Engine pods", s:"Engines", t:"The way out. The jump spools up on a countdown that depends on the state of the whole ship.", x:78,y:7,w:20,h:27},
+    {n:"Lower habitation", s:"Crew quarters", t:"Where the crew rests. Tired crew work slower and make more mistakes, so rest is a resource you have to plan.", x:46.5,y:56,w:14,h:29},
+    {n:"Workshop", s:"Repair bay", t:"Fires, breaches and broken systems get fixed from here, if you can spare the hands.", x:61,y:44.5,w:15.5,h:40}
+  ];
+  const deck = document.getElementById("deck");
+  const nm = document.getElementById("r-name"), sy = document.getElementById("r-sys"), tx = document.getElementById("r-text");
+  deck.insertAdjacentHTML("beforeend", rooms.map((r,i)=>`<button class="room" type="button" data-i="${i}" aria-pressed="${r.n==="Reactor"}" aria-label="${r.n}: ${r.s}" style="left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%"></button>`).join(""));
+  deck.addEventListener("click", e => {
+    const b = e.target.closest(".room"); if (!b) return;
+    const r = rooms[b.dataset.i];
+    deck.querySelectorAll(".room").forEach(x => x.setAttribute("aria-pressed", x === b));
+    nm.textContent = r.n; sy.textContent = r.s; tx.textContent = r.t;
+  });
+
+}
+</script>
+</body>
+</html>
