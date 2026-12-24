@@ -149,3 +149,10 @@ nav a[aria-current=page]{background:var(--sheet);box-shadow:inset 0 -2px 0 var(-
 .history ul li{margin:.3em 0}
 .history>li.brief{padding-bottom:20px}
 .history>li.brief h3{font-size:19px}
+
+.feature{margin-top:56px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.trio img{display:block;width:100%;height:auto}
+.game .art.bs{background:#0d0b12}
+.game .art.bs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media (max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}}
